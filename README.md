@@ -1,4 +1,4 @@
-# AgriIntellect — Raspberry Pi application
+# AgriIntellect : Raspberry Pi application
 
 ## What it does
 - Reads newline-delimited JSON from the Arduino over USB serial.
