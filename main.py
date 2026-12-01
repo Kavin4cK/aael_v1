@@ -14,10 +14,9 @@ from ui.gpio_buttons import GPIOButtons
 def main():
     # Direct framebuffer rendering for a GPIO TFT. The TFT's kernel driver
     # must already be configured and expose the framebuffer device.
-    if FRAMEBUFFER and os.path.exists(FRAMEBUFFER):
-        os.environ["SDL_VIDEODRIVER"] = "fbcon"
-        os.environ["SDL_FBDEV"] = FRAMEBUFFER
-        os.environ["SDL_NOMOUSE"] = "1"
+    # Let SDL automatically select an available display driver.
+    os.environ.pop("SDL_VIDEODRIVER", None)
+    os.environ.pop("SDL_FBDEV", None)
 
     pygame.init()
     pygame.font.init()
